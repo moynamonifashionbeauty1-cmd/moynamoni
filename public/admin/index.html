@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>অ্যাডমিন প্যানেল | ময়নামণি</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#F7EFE1;color:#2A1F1A;line-height:1.5}
+a{color:#B0124F}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.top img{height:44px}
+.card{background:#FFFBF5;border:1px solid #EAD9B8;border-radius:16px;padding:20px}
+h1{font-size:24px;margin:0}
+h2{font-size:20px;margin:0 0 14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+input,textarea{font:inherit;font-weight:400;padding:11px 13px;min-height:46px;border:1.5px solid #CDBFAE;border-radius:10px;background:#fff;width:100%}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 20px;min-height:46px;cursor:pointer;background:#B0124F;color:#fff}
+.btn.ghost{background:#fff;color:#2A1F1A;border:1.5px solid #CDBFAE}
+.btn.green{background:#1F5E3B}
+.btn.danger{background:#fff;color:#B0124F;border:1.5px solid #B0124F}
+.btn:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-weight:600;min-height:1.5em}
+.msg.err{color:#B0124F}.msg.ok{color:#1F5E3B}
+.list{display:grid;gap:12px}
+.item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #EFE4D2;border-radius:14px;padding:12px;flex-wrap:wrap}
+.item img,.item .noimg{width:72px;height:72px;border-radius:10px;object-fit:cover;background:#EFE4D2;flex:none}
+.item .info{flex:1 1 220px;min-width:0}
+.item .name{font-weight:700;font-size:18px}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#EFE4D2;margin-left:6px}
+.badge.on{background:#DDEBE2;color:#1F5E3B}
+.preview{width:120px;height:120px;border-radius:12px;object-fit:cover;background:#EFE4D2;display:block}
+.check{flex-direction:row;align-items:center;gap:10px}
+.check input{width:22px;min-height:22px;height:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="row"><img src="/logo.png" alt="Moyna Moni"><h1>অ্যাডমিন প্যানেল</h1></div>
+<div class="row" id="topActions" hidden>
+<a class="btn ghost" href="/" target="_blank" rel="noopener" style="text-decoration:none">সাইট দেখুন</a>
+<a class="btn ghost" href="https://app.netlify.com/projects/moynamoni/forms" target="_blank" rel="noopener" style="text-decoration:none">অর্ডারগুলো দেখুন</a>
+<button class="btn ghost" id="logout" type="button">লগআউট</button>
+</div>
+</div>
+
+<!-- Login -->
+<section class="card" id="loginBox" style="max-width:420px;margin:40px auto">
+<h2>লগইন করুন</h2>
+<form id="loginForm" style="display:grid;gap:14px">
+<label>অ্যাডমিন পাসওয়ার্ড<input type="password" id="pw" required autocomplete="current-password"></label>
+<button class="btn" type="submit">ঢুকুন</button>
+<p class="msg err" id="loginMsg" role="status"></p>
+</form>
+</section>
+
+<!-- Panel -->
+<div id="panel" hidden style="display:grid;gap:20px">
+<section class="card">
+<h2 id="formTitle">নতুন প্রোডাক্ট যোগ করুন</h2>
+<form id="pForm" style="display:grid;gap:14px">
+<input type="hidden" id="pid">
+<div class="grid2">
+<label>প্রোডাক্টের নাম *<input id="name" required maxlength="120" placeholder="যেমন: ময়নামণি হার্বাল শ্যাম্পু"></label>
+<label>পরিমাণ / সাইজ<input id="size" maxlength="40" placeholder="যেমন: ২৫০ মিলি"></label>
+<label>বিক্রয় মূল্য (টাকা) *<input id="price" required inputmode="numeric" placeholder="যেমন: 2499"></label>
+<label>আগের দাম (ঐচ্ছিক)<input id="oldPrice" inputmode="numeric" placeholder="যেমন: 2999"></label>
+</div>
+<label>বর্ণনা<textarea id="description" maxlength="600" placeholder="প্রোডাক্ট সম্পর্কে ছোট করে লিখুন"></textarea></label>
+<div class="row" style="align-items:flex-start">
+<img id="preview" class="preview" alt="" hidden>
+<label style="flex:1 1 240px">প্রোডাক্টের ছবি<input type="file" id="image" accept="image/jpeg,image/png,image/webp"><span style="font-weight:400;font-size:14px;color:#5E4E42">বর্গাকার ছবি সবচেয়ে ভালো দেখায়। বড় ছবি নিজে থেকেই ছোট করা হবে।</span></label>
+</div>
+<label class="check"><input type="checkbox" id="active" checked>সাইটে দেখাবে</label>
+<div class="row">
+<button class="btn green" type="submit" id="saveBtn">সেভ করুন</button>
+<button class="btn ghost" type="button" id="cancelEdit" hidden>বাতিল</button>
+</div>
+<p class="msg" id="formMsg" role="status"></p>
+</form>
+</section>
+
+<section class="card">
+<h2>সব প্রোডাক্ট</h2>
+<div class="list" id="list"><p>লোড হচ্ছে...</p></div>
+</section>
+</div>
+</div>
+
+<script>
+(function(){
+var KEY='mm_admin_key';
+var $=function(id){return document.getElementById(id);};
+var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});};
+var key=null; try{key=sessionStorage.getItem(KEY);}catch(e){}
+var products=[], imageData=null;
+
+function api(method,url,body){
+  return fetch(url,{method:method,headers:Object.assign({'x-admin-key':key||''},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok)throw new Error(d.error||'সমস্যা হয়েছে ('+r.status+')');return d;});});
+}
+function showPanel(on){$('loginBox').hidden=on;$('panel').hidden=!on;$('topActions').hidden=!on;if(on)load();}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+$('loginForm').addEventListener('submit',function(e){
+  e.preventDefault(); key=$('pw').value; $('loginMsg').textContent='যাচাই হচ্ছে...';
+  api('POST','/api/products',{action:'login'}).then(function(){try{sessionStorage.setItem(KEY,key);}catch(e){} $('loginMsg').textContent='';showPanel(true);})
+  .catch(function(err){key=null;$('loginMsg').textContent=err.message==='ভুল পাসওয়ার্ড'?'পাসওয়ার্ড ভুল হয়েছে।':err.message;});
+});
+$('logout').addEventListener('click',function(){try{sessionStorage.removeItem(KEY);}catch(e){} key=null;showPanel(false);});
+
+function load(){
+  api('GET','/api/products?all=1').then(function(d){products=d.products||[];render();})
+  .catch(function(err){if(/unauthorized/.test(err.message)){showPanel(false);}else{$('list').textContent=err.message;}});
+}
+function render(){
+  if(!products.length){$('list').innerHTML='<p>এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</p>';return;}
+  $('list').innerHTML=products.map(function(p){
+    return '<div class="item">'+(p.image?'<img src="'+esc(p.image)+'" alt="">':'<div class="noimg"></div>')+
+    '<div class="info"><div class="name">'+esc(p.name)+'<span class="badge'+(p.active!==false?' on':'')+'">'+(p.active!==false?'সাইটে আছে':'লুকানো')+'</span></div>'+
+    '<div>'+(p.size?esc(p.size)+' • ':'')+'৳'+bn(p.price)+(p.oldPrice?' <s style="color:#7A6A5C">৳'+bn(p.oldPrice)+'</s>':'')+'</div></div>'+
+    '<div class="row"><button class="btn ghost" type="button" data-edit="'+esc(p.id)+'">এডিট</button><button class="btn danger" type="button" data-del="'+esc(p.id)+'">মুছুন</button></div></div>';
+  }).join('');
+}
+$('list').addEventListener('click',function(e){
+  var ed=e.target.closest('[data-edit]'), del=e.target.closest('[data-del]');
+  if(ed){var p=products.find(function(x){return x.id===ed.dataset.edit;}); if(p)fill(p);}
+  if(del){var q=products.find(function(x){return x.id===del.dataset.del;}); if(!q)return;
+    if(!window.confirm('"'+q.name+'" মুছে ফেলবেন? এটা আর ফেরত আনা যাবে না।'))return;
+    del.disabled=true; api('DELETE','/api/products?id='+encodeURIComponent(q.id)).then(load).catch(function(err){alert(err.message);del.disabled=false;});}
+});
+function fill(p){
+  $('pid').value=p.id;$('name').value=p.name||'';$('size').value=p.size||'';$('price').value=p.price==null?'':p.price;$('oldPrice').value=p.oldPrice==null?'':p.oldPrice;
+  $('description').value=p.description||'';$('active').checked=p.active!==false;imageData=null;$('image').value='';
+  if(p.image){$('preview').src=p.image;$('preview').hidden=false;}else{$('preview').hidden=true;}
+  $('formTitle').textContent='প্রোডাক্ট এডিট করুন';$('cancelEdit').hidden=false;$('formMsg').textContent='';window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){$('pForm').reset();$('pid').value='';imageData=null;$('preview').hidden=true;$('formTitle').textContent='নতুন প্রোডাক্ট যোগ করুন';$('cancelEdit').hidden=true;}
+$('cancelEdit').addEventListener('click',function(){resetForm();$('formMsg').textContent='';});
+
+$('image').addEventListener('change',function(){
+  var file=this.files[0]; imageData=null; if(!file)return;
+  var img=new Image(), url=URL.createObjectURL(file);
+  img.onload=function(){
+    var max=1000, s=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+    var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+    imageData=c.toDataURL('image/jpeg',0.85);$('preview').src=imageData;$('preview').hidden=false;URL.revokeObjectURL(url);
+  };
+  img.onerror=function(){alert('ছবিটা পড়া যায়নি, অন্য ছবি দিন।');};
+  img.src=url;
+});
+
+$('pForm').addEventListener('submit',function(e){
+  e.preventDefault(); var m=$('formMsg'); m.className='msg'; m.textContent='সেভ হচ্ছে...'; $('saveBtn').disabled=true;
+  var product={id:$('pid').value||undefined,name:$('name').value,size:$('size').value,price:$('price').value,oldPrice:$('oldPrice').value,description:$('description').value,active:$('active').checked};
+  api('POST','/api/products',{product:product,imageData:imageData}).then(function(){m.className='msg ok';m.textContent='সেভ হয়েছে! সাইটে দেখাচ্ছে।';resetForm();load();})
+  .catch(function(err){m.className='msg err';m.textContent=err.message;}).finally(function(){$('saveBtn').disabled=false;});
+});
+
+if(key){api('POST','/api/products',{action:'login'}).then(function(){showPanel(true);}).catch(function(){showPanel(false);});}
+})();
+</script>
+</body>
+</html>
